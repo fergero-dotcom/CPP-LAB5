@@ -4,7 +4,6 @@
 #include "Tower.h"
 #include "Waves.h"
 
-// Главный цикл: фазы хода, команды игрока, сводки.
 class Game {
 public:
     explicit Game(const Level& level);

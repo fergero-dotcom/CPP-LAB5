@@ -4,7 +4,6 @@
 
 enum class Element { Lightning, Fire };
 
-// Базовый класс: всё общее поведение врагов.
 class Enemy {
 public:
     static constexpr int StartDistance = 20;
@@ -22,7 +21,6 @@ public:
     bool isAlive() const { return health_ > 0; }
     bool isWounded() const { return health_ < maxHealth_; }
 
-    // Текущая скорость с учётом ранения.
     int speed() const { return isWounded() ? woundedSpeed(speed_) : speed_; }
 
     virtual bool isWeakTo(Element) const { return false; }
@@ -57,7 +55,6 @@ public:
     Slime(int speed, int damage) : Enemy("Слайм", speed, damage) {}
     bool isWeakTo(Element e) const override { return e == Element::Lightning; }
 private:
-    // Вдвое медленнее, но не меньше 1, чтобы враг не застрял на месте.
     int woundedSpeed(int base) const override { return base > 1 ? base / 2 : 1; }
 };
 

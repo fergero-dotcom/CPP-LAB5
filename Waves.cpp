@@ -26,7 +26,6 @@ Wave WaveGenerator::generate(const std::string& line) const {
     return wave;
 }
 
-// Формат: имя:<скорость>spd:<урон>dmg
 std::unique_ptr<Enemy> WaveGenerator::parseEnemy(const std::string& text) const {
     const std::size_t first = text.find(':');
     const std::size_t spd = text.find("spd:", first);

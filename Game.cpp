@@ -5,8 +5,6 @@
 
 Game::Game(const Level& level) {
     const WaveGenerator generator;
-    // Разбираем волны по порядку, затем с конца вставляем в начало очереди:
-    // так первая волна окажется на фронте.
     std::vector<Wave> waves;
     for (const std::string& line : level.lines())
         waves.push_back(generator.generate(line));
@@ -48,7 +46,6 @@ void Game::run() {
                                       : "\nПОРАЖЕНИЕ: башня пала.\n");
 }
 
-// Возвращает false, если ввод закончился или игрок вышел.
 bool Game::towerPhase() {
     int action = 0;
     if (!readNumber("1 - точечная, 2 - молния, 3 - огонь, 4 - удар по зоне, 0 - выход: ", 0, 4, action))
@@ -121,7 +118,6 @@ bool Game::readNumber(const std::string& prompt, int min, int max, int& value) c
             value = std::stoi(line, &used);
             if (used == line.size() && value >= min && value <= max) return true;
         } catch (const std::logic_error&) {
-            // не число - спросим ещё раз
         }
         std::cout << "Неверный ввод.\n";
     }

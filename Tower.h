@@ -12,7 +12,6 @@ public:
     bool isStanding() const { return health_ > 0; }
     void takeDamage(int amount);
 
-    // Предлагает цель по стратегии и запоминает ссылку на неё.
     EnemyPtr aim(const Field& field, Strategy strategy);
     void setTarget(EnemyPtr target) { target_ = std::move(target); }
     void shoot();

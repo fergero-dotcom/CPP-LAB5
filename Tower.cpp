@@ -4,7 +4,6 @@
 #include <iostream>
 
 namespace {
-// Треть максимального здоровья.
 int third(const EnemyPtr& e) { return std::max(1, e->maxHealth() / 3); }
 }
 
